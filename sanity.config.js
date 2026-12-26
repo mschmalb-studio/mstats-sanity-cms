@@ -20,7 +20,7 @@ if (typeof document !== 'undefined') {
 
 export default defineConfig({
   name: 'default',
-  title: 'MSTAS CMS',
+  title: 'MSTATS CMS',
 
   projectId: 'ihq35zuq',
   dataset: 'production',
