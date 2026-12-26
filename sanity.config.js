@@ -20,9 +20,9 @@ if (typeof document !== 'undefined') {
 
 export default defineConfig({
   name: 'default',
-  title: 'Sanity Template',
+  title: 'MSTAS CMS',
 
-  projectId: '86xipl79',
+  projectId: 'ihq35zuq',
   dataset: 'production',
 
   plugins: [
