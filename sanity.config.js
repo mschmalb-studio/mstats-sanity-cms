@@ -96,17 +96,21 @@ export default defineConfig({
               .schemaType('category')
               .child(S.documentTypeList('category').title('Categorias')),
 
-            // 7. Projetos / Elementos (Lista)
-            S.listItem()
-              .title('Projetos / Elementos')
-              .schemaType('project')
-              .child(S.documentTypeList('project').title('Projetos e Obras')),
+            // 7. Projetos / Elementos (Ordenável)
+            orderableDocumentListDeskItem({
+              type: 'project',
+              title: 'Projetos / Elementos (Ordenável)',
+              S,
+              context,
+            }),
 
-            // 8. Álbuns e Galerias (Lista)
-            S.listItem()
-              .title('Álbuns e Galerias')
-              .schemaType('album')
-              .child(S.documentTypeList('album').title('Álbuns e Galerias')),
+            // 8. Álbuns e Galerias (Ordenável)
+            orderableDocumentListDeskItem({
+              type: 'album',
+              title: 'Álbuns e Galerias (Ordenável)',
+              S,
+              context,
+            }),
 
             S.divider(),  
 
