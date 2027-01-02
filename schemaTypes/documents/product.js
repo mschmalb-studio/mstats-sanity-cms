@@ -7,16 +7,6 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 import {orderRankField, orderRankOrdering} from '@sanity/orderable-document-list'
 import {getGlobalFooterField} from '../../utils/globalFooter'
 
-// O site usa estes nomes como títulos dos grupos da loja.
-const PRODUCT_CATEGORIES = [
-  'Prints',
-  'Originais e flashes',
-  'Vestuário e acessórios',
-  'Stickers',
-  'Pôsteres e decoração',
-  'Outros',
-]
-
 const STATUS_OPTIONS = [
   {title: '🟢 Disponível', value: 'available'},
   {title: '🔴 Esgotado', value: 'soldOut'},
@@ -67,10 +57,10 @@ export default defineType({
       validation: (Rule) => Rule.required().error('Escolha a situação do produto.'),
     }),
     defineField({
-      name: 'productType',
+      name: 'category',
       title: 'Categoria (Opcional)',
-      type: 'string',
-      options: {list: PRODUCT_CATEGORIES},
+      type: 'reference',
+      to: [{type: 'productCategory'}],
       description:
         'Separa a página da loja em grupos. Sem categorias, os produtos aparecem numa lista única, na ordem do painel.',
     }),
@@ -223,12 +213,12 @@ export default defineType({
   ],
 
   preview: {
-    select: {title: 'title', type: 'productType', status: 'status', media: 'mainImage'},
-    prepare({title, type, status, media}) {
+    select: {title: 'title', category: 'category.title', status: 'status', media: 'mainImage'},
+    prepare({title, category, status, media}) {
       const statusTitle = STATUS_OPTIONS.find((item) => item.value === status)?.title
       return {
         title: title || 'Produto sem nome',
-        subtitle: [type, statusTitle].filter(Boolean).join(' • '),
+        subtitle: [category, statusTitle].filter(Boolean).join(' • '),
         media,
       }
     },

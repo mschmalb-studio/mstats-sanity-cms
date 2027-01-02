@@ -352,7 +352,7 @@ export default defineType({
         'Orientações:\n' +
         '• Mostrar loja: Em "Configurações da Loja", liga ou desliga a loja inteira no site.\n' +
         '• Cadastro: Crie primeiro o item na loja on-line. Depois, copie o preço e o link para o produto aqui.\n' +
-        '• Categoria: Opcional. Separa a página da loja em grupos, na ordem em que os produtos foram arrastados.\n' +
+        '• Categorias: Opcionais. Crie as suas em "Categorias da Loja" e escolha uma em cada produto. Arraste para mudar a ordem dos grupos no site.\n' +
         '• Variações: Cadastre cada tamanho como um item na loja on-line e adicione uma linha para cada um no mesmo produto.\n' +
         '• Preço: O valor cobrado é o da loja on-line. Ao mudar, atualize nos dois lugares.',
     }),

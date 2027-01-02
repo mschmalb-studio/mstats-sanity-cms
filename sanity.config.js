@@ -114,7 +114,7 @@ export default defineConfig({
 
             S.divider(),  
 
-            // Loja: configurações (Singleton) e produtos (Ordenável)
+            // Loja: configurações (Singleton), categorias e produtos (Ordenáveis)
             S.listItem()
               .title('Configurações da Loja')
               .id('storeSettings')
@@ -123,6 +123,13 @@ export default defineConfig({
                   .schemaType('storeSettings')
                   .documentId('storeSettings')
               ),
+
+            orderableDocumentListDeskItem({
+              type: 'productCategory',
+              title: 'Categorias da Loja (Ordenável)',
+              S,
+              context,
+            }),
 
             orderableDocumentListDeskItem({
               type: 'product',
